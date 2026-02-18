@@ -16,7 +16,6 @@ class Store:
         return total_quantity
 
     def get_all_products(self):
-
         list_of_active_products = []
         for product in self.list_of_products:
             if product.is_active():
