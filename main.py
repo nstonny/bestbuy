@@ -10,7 +10,11 @@ def show_menu():
 def start(best_buy):
     show_menu()
     while True:
-        user_selection = int(input("Please choose a number: "))
+        try:
+            user_selection = int(input("Please choose a number: "))
+        except ValueError:
+            print("Please enter a number")
+            continue
         match user_selection:
             case 1:
                 active_products = best_buy.get_all_products()

@@ -8,41 +8,40 @@ class Product:
         if quantity < 0:
             raise Exception("Product quantity can not be negative")
 
-        self.name = name
-        self.price = price
-        self.quantity = quantity
-        self.active = True
+        self._name = name
+        self._price = price
+        self._quantity = quantity
+        self._active = True
 
     def get_quantity(self):
-        return self.quantity
+        return self._quantity
 
     def set_quantity(self, quantity):
         if quantity < 0:
             raise Exception("Quantity can not be negative")
-        self.quantity = quantity
-        if self.quantity == 0:
+        self._quantity = quantity
+        if self._quantity == 0:
             self.deactivate()
 
     def is_active(self):
-        return self.active
+        return self._active
 
     def activate(self):
-        self.active = True
+        self._active = True
 
     def deactivate(self):
-        self.active = False
+        self._active = False
 
     def show(self):
-        return f"{self.name}, Price: {self.price}, Quantity: {self.quantity}"
+        return f"{self._name}, Price: {self._price}, Quantity: {self._quantity}"
 
     def buy(self, quantity):
-        if not self.active:
+        if not self._active:
             raise Exception("This product is not active")
         if quantity <= 0:
-            raise Exception("Quantity must be positive")
-        if quantity > self.quantity:
-            raise Exception("Not enough quantity available")
+            raise ValueError("Quantity must be positive")
 
-        self.set_quantity(self.quantity-quantity)
-        return quantity * self.price
+        total_price = quantity * self._price
+        self.set_quantity(self._quantity-quantity)
+        return total_price
 
